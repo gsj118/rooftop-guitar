@@ -1,0 +1,5 @@
+<resources>
+    <string name="basement_playing">지하 녹음실에서 기타를 연주하는 해원. 탭해 음표 모으기</string>
+    <string name="basement_idle">지하 녹음실에서 기타를 든 해원. 탭해 음표 모으기</string>
+    <string name="track_state_finishes">%1$s · 완주 %2$,d회</string>
+</resources>

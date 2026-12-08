@@ -1,0 +1,70 @@
+:root {
+  font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+  color: #fbefe6;
+}
+
+* { box-sizing: border-box; }
+html, body { background: transparent; }
+body { margin: 0; overflow: hidden; user-select: none; }
+main { position: relative; width: 300px; height: 288px; }
+
+.room {
+  position: relative;
+  width: 300px;
+  height: 240px;
+  cursor: grab;
+  touch-action: none;
+}
+.room:active { cursor: grabbing; }
+.room img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.player {
+  position: absolute;
+  top: 229px;
+  left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 288px;
+  height: 59px;
+  padding: 0 8px 3px 11px;
+  border: 1px solid #82586b;
+  border-radius: 12px;
+  background: #292030;
+}
+.track { min-width: 0; display: grid; gap: 4px; }
+.brand { color: #e4a988; font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.track strong { overflow: hidden; color: #fff3e8; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.controls { display: flex; flex: none; gap: 3px; }
+button {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #f8ded1;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+button:hover, button:focus-visible { border-color: #c58d8f; background: #463040; }
+button:disabled { color: #897785; cursor: default; }
+button.primary { width: 34px; background: #efb18f; color: #321e2d; }
+button.primary:hover, button.primary:focus-visible { background: #ffccac; }
+#pin[aria-pressed="true"] { color: #ffbf91; background: #523542; }
+i { display: block; position: relative; width: 13px; height: 13px; }
+.play::before, .skip::before { position: absolute; top: 1px; left: 2px; content: ""; border: 6px solid transparent; border-left: 9px solid currentColor; }
+.pause::before { position: absolute; inset: 0 1px; content: ""; border-inline: 3px solid currentColor; }
+.skip::after { position: absolute; inset: 1px 0 0 auto; content: ""; width: 2px; background: currentColor; }
+.pin { transform: rotate(35deg); }
+.pin::before { position: absolute; inset: 0 4px 6px; content: ""; border: 2px solid currentColor; border-top-width: 3px; }
+.pin::after { position: absolute; inset: 6px 1px 0; content: ""; border-top: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+.expand { border: 1.5px solid currentColor; border-radius: 3px; }
+.expand::before { position: absolute; inset: 2px 1px auto; content: ""; border-top: 1.5px solid currentColor; }
+progress { position: absolute; bottom: 4px; left: 10px; width: calc(100% - 20px); height: 2px; appearance: none; }
+progress::-webkit-progress-bar { background: #4b3449; border-radius: 4px; }
+progress::-webkit-progress-value { background: #ffb58b; border-radius: 4px; }
+#status { position: absolute; inset: auto 8px 61px; padding: 5px 8px; border-radius: 6px; background: #39232e; font-size: 11px; }

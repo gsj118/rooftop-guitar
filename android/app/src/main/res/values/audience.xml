@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listener_meeting_read">첫 인사 다시 읽기</string>
+    <string name="listener_meeting_title">%1$s의 첫 인사</string>
+    <string name="listener_meeting_read_description">%1$s의 첫 인사 다시 읽기</string>
+    <string name="listener_ending_heading">연습 게시판의 답글</string>
+    <string name="listener_seojin">서진</string>
+    <string name="listener_seojin_description">퇴근길에 잠깐 들러 기타 녹음을 듣는다.</string>
+    <string name="listener_seojin_meeting">연습 게시판에 서진이 인사를 남겼다.\n\n서진 “퇴근하는 버스에서 들었어요. 이제 내려야 하는데, 내일도 여기서 들을 수 있어요?”\n\n해원 “네. 짧은 녹음이라도 또 올릴게요.”</string>
+    <string name="listener_seojin_ending">퇴근 버스에서 들었어요. 정류장에 내려서 집까지 걸으며 한 번 더 틀었어요.</string>
+    <string name="listener_narae">나래</string>
+    <string name="listener_narae_description">해 질 무렵 찍은 사진을 고르면서 기타를 듣는다.</string>
+    <string name="listener_narae_meeting">나래가 연습 게시판에 노을 사진을 올렸다. 맞은편 아파트에 불이 하나 켜져 있었다.\n\n나래 “사진 고르면서 아까 들은 기타를 또 틀었어요. 다음 녹음도 들으러 와도 돼요?”\n\n해원은 창밖을 한번 내다보고 답장을 썼다. “좋아요. 저도 해 질 때 자주 쳐요.”</string>
+    <string name="listener_narae_ending">노을 사진을 한 장씩 넘기며 들었어요. 맞은편 아파트에 불이 하나 켜진 사진을 남겨 뒀어요.</string>
+    <string name="listener_chanwoo">찬우</string>
+    <string name="listener_chanwoo_description">기타 줄이 다 울릴 때까지 자리를 뜨지 않는다.</string>
+    <string name="listener_chanwoo_meeting">찬우는 연습 게시판의 녹음 아래에 짧게 글을 남겼다.\n\n찬우 “끝난 줄 알고 창을 닫으려는데 줄이 아직 울리더라고요. 그 소리까지 듣고 닫았어요.”\n\n해원은 답장을 쓰기 전에 녹음 끝을 다시 틀었다. 이번엔 자기도 줄이 다 울릴 때까지 기다렸다.</string>
+    <string name="listener_chanwoo_ending">마지막 음을 치고 쉰 자리에도 줄이 가늘게 울렸어요. 잦아들 때까지 재생 창을 열어 뒀어요.</string>
+</resources>

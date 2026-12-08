@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="studio_title">공간 꾸미기</string>
+    <string name="studio_close">닫기</string>
+    <string name="studio_wallet">♪ %1$d</string>
+    <string name="studio_wallet_description">보유 음표 %1$d개</string>
+    <string name="studio_stage_description">공연 공간 꾸미기 미리보기</string>
+    <string name="studio_preview">미리보기</string>
+    <string name="studio_equipped">적용 중</string>
+    <string name="studio_owned">보유</string>
+    <string name="studio_locked">잠김</string>
+    <string name="studio_purchase_available">구매 가능</string>
+    <string name="studio_need_notes">음표 부족</string>
+    <string name="studio_item_row">%1$s · %2$s</string>
+    <string name="studio_cost">음표 %1$d개</string>
+    <string name="studio_requirement">팬 %1$d/%2$d명 · 음표 %3$d개</string>
+    <string name="studio_requirements_lines">%1$s\n%2$s</string>
+    <string name="studio_equip_action">적용하기</string>
+    <string name="studio_buy_action">음표 %1$d개로 구매하고 적용</string>
+    <string name="studio_applied">공연에 적용했어요.</string>
+    <string name="studio_unavailable">구매 조건을 확인해 주세요.</string>
+
+    <string name="studio_outfit">의상</string>
+    <string name="studio_guitar">기타</string>
+    <string name="studio_light">조명</string>
+    <string name="studio_furniture">가구</string>
+    <string name="studio_mate">친구</string>
+    <string name="studio_venue">장소</string>
+
+    <string name="studio_plum">자주색 카디건</string>
+    <string name="studio_plum_desc">해원이 기타를 칠 때 즐겨 입는 도톰한 카디건.</string>
+    <string name="studio_moss">이끼빛 카디건</string>
+    <string name="studio_moss_desc">유리창 옆 이파리와 닮은 짙은 녹색 카디건.</string>
+    <string name="studio_amber">호박빛 통기타</string>
+    <string name="studio_amber_desc">해원이 처음 네 마디를 적을 때 쓰던 통기타.</string>
+    <string name="studio_walnut">호두나무 통기타</string>
+    <string name="studio_walnut_desc">나뭇결이 짙은 갈색 통기타.</string>
+    <string name="studio_warm">따뜻한 조명</string>
+    <string name="studio_warm_desc">노을과 따뜻한 전구 빛이 남은 공간.</string>
+    <string name="studio_moon">달빛 조명</string>
+    <string name="studio_moon_desc">창 너머로 푸른 달빛이 드는 공간.</string>
+    <string name="studio_floor">나무 바닥</string>
+    <string name="studio_floor_desc">해원의 발치와 방 구석을 그대로 둔다.</string>
+    <string name="studio_fern">고사리 화분</string>
+    <string name="studio_fern_desc">바닥 한쪽에 새 이파리가 난 고사리를 놓는다.</string>
+    <string name="studio_empty">조용한 공간</string>
+    <string name="studio_empty_desc">기타 소리만 들리는 익숙한 공간.</string>
+    <string name="studio_cat">옥상 고양이</string>
+    <string name="studio_cat_desc">해원의 연주를 들으러 온 고양이.</string>
+    <string name="studio_rooftop">옥상 온실</string>
+    <string name="studio_rooftop_desc">유리창 너머 도시를 내려다보며 연주하는 옥상 온실.</string>
+    <string name="studio_basement">지하 녹음실</string>
+    <string name="studio_basement_desc">호두나무 흡음벽과 작은 믹서가 놓인 녹음실.</string>
+    <string name="studio_basement_story_requirement">연습장에서 녹음 의뢰를 마치기</string>
+</resources>

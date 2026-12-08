@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="studio_settings_title">설정</string>
+    <string name="studio_settings_close">닫기</string>
+    <string name="studio_settings_volume">음악 음량</string>
+    <string name="studio_settings_percent">%1$d%%</string>
+    <string name="studio_settings_motion">동작 줄이기</string>
+    <string name="studio_settings_motion_hint">연주 동작과 화면 효과의 움직임을 줄입니다.</string>
+    <string name="studio_settings_viewing">감상 화면</string>
+    <string name="studio_settings_photo">장면만 보기</string>
+    <string name="studio_settings_listen">절전 재생</string>
+    <string name="studio_settings_save">저장 데이터</string>
+    <string name="studio_settings_export_hint">현재 진행 기록을 JSON 파일로 저장합니다.</string>
+    <string name="studio_settings_export">저장 데이터 내보내기</string>
+    <string name="studio_settings_export_done">진행 기록을 저장했어요.</string>
+    <string name="studio_settings_export_failed">파일을 저장하지 못했어요.</string>
+    <string name="studio_settings_export_unavailable">파일 앱을 열 수 없어요.</string>
+</resources>

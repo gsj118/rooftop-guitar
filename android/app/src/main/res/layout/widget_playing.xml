@@ -1,0 +1,91 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingBottom="3dp">
+
+    <FrameLayout
+        android:id="@+id/stage_playing"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/open_stage">
+
+        <ViewFlipper
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoStart="true"
+            android:flipInterval="82"
+            android:importantForAccessibility="no">
+            <ImageView
+                android:id="@+id/frame_first"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+            <ImageView
+                android:id="@+id/frame_second"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+            <ImageView
+                android:id="@+id/frame_third"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+            <ImageView
+                android:id="@+id/frame_fourth"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+            <ImageView
+                android:id="@+id/frame_fifth"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+            <ImageView
+                android:id="@+id/frame_sixth"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+            <ImageView
+                android:id="@+id/frame_seventh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+            <ImageView
+                android:id="@+id/frame_eighth"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+        </ViewFlipper>
+
+        <ImageView
+            android:id="@+id/stage_eyes_closed"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitEnd"
+            android:src="@drawable/haeon_widget_eyes_closed"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/stage_smile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitEnd"
+            android:src="@drawable/haeon_widget_smile"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <include layout="@layout/widget_controls" />
+</LinearLayout>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="story_chapters">장면 목록</string>
+    <string name="story_return_to_page">읽던 장면으로 돌아가기</string>
+    <string name="story_return_to_letters">연락으로 돌아가기</string>
+    <string name="story_archive_clear">%1$s · 다시 보기</string>
+    <string name="story_archive_current">%1$s · 진행 중</string>
+    <string name="story_archive_requirements">%1$s · 조건 확인</string>
+    <string name="story_archive_locked">앞 장면을 마치면 열려요</string>
+</resources>

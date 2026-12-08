@@ -1,0 +1,13 @@
+<resources>
+    <string name="story_festival_play">축제곡 연주하기</string>
+    <string name="story_festival_return">축제 이야기로 돌아가기</string>
+    <string name="story_track_action_failed">곡을 열지 못했어요. 다시 시도해 주세요.</string>
+    <string name="story_rooftop_visit">옥상 온실로 가기</string>
+    <string name="story_rooftop_required">옥상 온실에 한 번 들르면 태경의 가이드를 들을 수 있어요.</string>
+    <string name="story_open_practice_room">해원의 방 열기</string>
+    <string name="story_first_tap_required">해원의 방에서 기타를 한 번 탭하면 첫 녹음이 열려요.</string>
+    <string name="story_open_performance">〈%1$s〉 연주하러 가기</string>
+    <string name="story_performance_return">연습장으로 돌아가기</string>
+    <string name="story_warm_up_required">성장에서 ‘손 풀기’를 한 번 사용하면 다음 합주 녹음이 열려요.</string>
+    <string name="story_track_unlock_required">〈%1$s〉를 곡 목록에 열면 다음 날 아침 이야기를 볼 수 있어요.</string>
+</resources>

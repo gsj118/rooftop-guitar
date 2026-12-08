@@ -1,0 +1,5 @@
+<resources>
+    <string name="playback_mode_one">한 곡 반복</string>
+    <string name="playback_mode_all">전체 반복</string>
+    <string name="playback_mode_shuffle">셔플</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connections_title">편지함</string>
+    <string name="connections_close">닫기</string>
+    <string name="connections_notebook">연습장 열기</string>
+    <string name="connections_story_link">연습장 · %1$s</string>
+    <string name="connections_familiarity">친밀도 %1$d/3</string>
+    <string name="connections_activity">함께한 장면 %1$d · 답장 %2$d · 연주한 관련 곡 %3$d</string>
+    <string name="connections_next_level">다음 단계까지 기록 %1$d개</string>
+    <string name="connections_reply_prompt">해원의 답장 고르기</string>
+    <string name="connections_reply_action">답장 보내기 · %1$s</string>
+    <string name="connections_sent_reply">해원이 보낸 답장</string>
+    <string name="connections_reply_saved">답장을 편지함에 남겼어요.</string>
+
+    <string name="connection_yeonwoo">연우</string>
+    <string name="connection_yeonwoo_initial">연</string>
+    <string name="connection_yeonwoo_description">고등학교 축제에서 해원과 노래를 맞춘 친구</string>
+    <string name="connection_yeonwoo_introduction">방에서 연습 녹음을 듣고 연습장을 펴면 연우의 편지가 도착해요.</string>
+    <string name="connection_yeonwoo_first">녹음을 주고받는 사이</string>
+    <string name="connection_yeonwoo_shared">서로의 첫 소절을 아는 사이</string>
+    <string name="connection_yeonwoo_close">새 곡을 먼저 들려주는 친구</string>
+    <string name="connection_yeonwoo_prologue">보내 준 연습 녹음 들었어. 나도 첫 줄 부를 때 자꾸 멈춰. 내일 거기부터 같이 해 보자.</string>
+    <string name="connection_yeonwoo_prologue_reply_1">응. 내가 먼저 코드 세 개만 짚어 볼게.</string>
+    <string name="connection_yeonwoo_prologue_reply_2">네가 첫 줄을 부르면 거기 맞춰 볼게.</string>
+    <string name="connection_yeonwoo_festival">축제 파일에 우리 이름 둘 다 적었어. 첫 구절 전에 네가 기다려 준 데가 녹음으로도 들려.</string>
+    <string name="connection_yeonwoo_festival_reply_1">네가 고개 끄덕일 때 들어갔어.</string>
+    <string name="connection_yeonwoo_festival_reply_2">그 앞의 쉼도 연습장에 적어 둘게.</string>
+    <string name="connection_yeonwoo_epilogue">별빛 왈츠 아침에 한 번 더 들었어. 끝에 유리창이 울리는 것 같던데, 다음엔 온실에서 들어도 돼?</string>
+    <string name="connection_yeonwoo_epilogue_reply_1">응. 저녁에 창가 의자 비워 둘게.</string>
+    <string name="connection_yeonwoo_epilogue_reply_2">와서 네 마디의 뒷부분도 같이 들어 줘.</string>
+
+    <string name="connection_taegyeong">태경</string>
+    <string name="connection_taegyeong_initial">태</string>
+    <string name="connection_taegyeong_description">해원에게 첫 녹음 반주를 맡긴 보컬</string>
+    <string name="connection_taegyeong_introduction">첫 녹음 의뢰에서 가이드를 확인하면 태경의 편지가 도착해요.</string>
+    <string name="connection_taegyeong_first">첫 의뢰를 주고받은 사이</string>
+    <string name="connection_taegyeong_shared">같은 테이크를 듣는 사이</string>
+    <string name="connection_taegyeong_close">서로의 타이밍을 믿는 동료</string>
+    <string name="connection_taegyeong_commission">가이드에 후렴 전 숨소리가 그대로 들어 있어요. 오시면 그 자리부터 짧게 맞춰 봐요.</string>
+    <string name="connection_taegyeong_commission_reply_1">네, 그 앞 박자에 표시해 뒀어요.</string>
+    <string name="connection_taegyeong_commission_reply_2">가이드 다시 듣고 갈게요.</string>
+    <string name="connection_taegyeong_first_take">첫 테이크 파일은 남겨 뒀어요. 후렴 첫 단어가 들어오는 자리부터 다시 들어 볼까요?</string>
+    <string name="connection_taegyeong_first_take_reply_1">그 앞에 제가 친 한 음부터 들어 볼게요.</string>
+    <string name="connection_taegyeong_first_take_reply_2">다음엔 첫 단어가 나온 뒤에 들어갈게요.</string>
+    <string name="connection_taegyeong_final_take">두 번째 테이크 받았어요. 이번에는 후렴 첫 단어가 제 박자에 들려요. 기타 편곡 이름도 넣어 둘게요.</string>
+    <string name="connection_taegyeong_final_take_reply_1">채택한 버전으로 파일 정리해 둘게요.</string>
+    <string name="connection_taegyeong_final_take_reply_2">그 자리가 들릴 때까지 같이 들어 줘서 고마워요.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="practice_room">해원의 방</string>
+    <string name="practice_room_description">해원이 학교에서 돌아오면 기타를 치는 작은 방.</string>
+    <string name="practice_room_idle">자기 방에서 기타를 든 해원. 탭해서 음표 모으기</string>
+    <string name="practice_room_playing">자기 방에서 기타를 연주하는 해원. 탭해서 음표 모으기</string>
+    <string name="practice_room_rooftop_requirement">연습장에서 고등학교 축제 이야기를 마치면 열려요.</string>
+</resources>

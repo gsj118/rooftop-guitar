@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; form-action 'none';">
+    <title>옥상 기타방</title>
+    <link rel="stylesheet" href="normal.css">
+    <script src="normal.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♪</span><h1>옥상 기타방</h1></div>
+      <div class="wallet" aria-label="공연 기록">
+        <span><span class="wallet-icon" aria-hidden="true">♪</span> 음표 <strong id="notes">0</strong></span>
+        <span><span class="wallet-icon" aria-hidden="true">♡</span> 팬 <strong id="fans">0</strong></span>
+      </div>
+      <button class="button mini-button" type="button" data-command="showMini"><span aria-hidden="true">▣</span> 미니 모드</button>
+    </header>
+    <div class="workspace">
+      <nav class="sidebar" aria-label="메인 메뉴">
+        <button type="button" data-view="stage" aria-current="page"><span aria-hidden="true">⌂</span> 공연</button>
+        <button type="button" data-view="story"><span aria-hidden="true">▤</span> 연습장</button>
+        <button type="button" data-view="tracks"><span aria-hidden="true">♫</span> 곡 목록</button>
+        <button type="button" data-view="growth"><span aria-hidden="true">↗</span> 성장</button>
+        <button type="button" data-view="fans"><span aria-hidden="true">♡</span> 팬</button>
+        <button type="button" data-view="decor"><span aria-hidden="true">✧</span> 공간 꾸미기</button>
+        <div class="sidebar-foot"><span class="live-dot" aria-hidden="true"></span><span id="income">5초마다 +0 음표</span></div>
+      </nav>
+      <main class="main-scroll" id="main" tabindex="-1">
+        <div class="page" id="page"><p class="loading">옥상 기타방을 여는 중…</p></div>
+      </main>
+    </div>
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+    <dialog id="fan-dialog" class="fan-dialog" aria-labelledby="fan-dialog-title"></dialog>
+    <aside class="transport" aria-label="공연 재생 조작부">
+      <div class="now-playing">
+        <span class="record-mark" aria-hidden="true">♫</span>
+        <div><span class="muted" id="playback-label">공연곡</span><strong id="playing-title">노을 아르페지오</strong></div>
+      </div>
+      <div class="transport-main">
+        <div class="transport-commands">
+          <button class="playback-mode" type="button" id="mode-button" data-command="playbackMode" data-mode="all" aria-label="반복 방식 변경" title="반복 방식 변경">전체 반복</button>
+          <button class="icon-button play-button" type="button" id="play-button" data-command="toggle" aria-label="재생" title="재생"><span aria-hidden="true">▶</span></button>
+          <button class="icon-button next-button" type="button" id="next-button" data-command="next" aria-label="다음 곡" title="다음 곡"><span aria-hidden="true">▶▏</span></button>
+        </div>
+        <div class="seek-wrap">
+          <span id="position">0:00</span>
+          <input type="range" id="seek" min="0" max="0" step="0.1" value="0" aria-label="곡 재생 위치">
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+      <label class="volume"><span>음량</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></label>
+    </aside>
+  </body>
+</html>

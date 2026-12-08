@@ -1,0 +1,7 @@
+<resources>
+    <string name="story_play_video">%1$s 보기</string>
+    <string name="story_replay_video">%1$s 다시 보기</string>
+    <string name="story_video_heading">별빛 왈츠 · 마지막 테이크</string>
+    <string name="story_video_description">별빛 왈츠 마지막 테이크를 연주하는 해원</string>
+    <string name="story_video_close">영상 닫기</string>
+</resources>

@@ -1,0 +1,37 @@
+seconds	event
+008.0	Opened a new game, default 01 available
+012.9	02 is disabled before its scene
+024.6	Started cue 방에서 남긴 기타 녹음
+027.4	Page 1 completed: 연습장 펴기
+034.3	Started cue 첫 합주 가이드
+036.8	Page 2 completed: 첫 합주 마치기
+040.6	Unlocked 방과 후 세 코드 in song list at page 2
+045.5	Started cue 학교 연습실의 네 마디
+048.0	Page 3 completed: 네 마디를 연습장에 적기
+051.7	Unlocked 귀퉁이의 네 마디 in song list at page 3
+056.6	Started cue 두 선율이 겹친 테이크
+059.2	Page 4 completed: 리허설에서 두 선율이 겹치는 지점 확인
+120.7	Unlocked 축제 사흘 전 in song list at page 4
+127.7	Started cue 첫 구절 앞에서 쉬는 테이크
+130.3	Page 5 completed: 공연 편곡에 쉼을 적기
+144.8	05 unlocked via story shortcut and actually reached a natural ending
+152.0	Started cue 연우가 보낸 녹음
+154.5	Page 6 completed: 공연 녹음 남기기
+172.1	Unlocked 커튼 뒤의 박수 in song list at page 6
+180.0	Started cue 태경의 후렴 가이드
+182.6	Page 7 completed: 녹음 의뢰를 받고 반주 확인하기
+195.1	Unlocked 지하 녹음실 in song list at page 7
+200.0	Started cue 후렴 앞을 채운 첫 테이크
+202.5	Page 8 completed: 첫 테이크 끝내기
+217.7	Unlocked 첫 번째 테이크 in song list at page 8
+224.7	Started cue 들숨을 남긴 테이크
+227.3	Page 9 completed: 채택 테이크 보내기
+242.7	Unlocked 숨 한 칸 in song list at page 9
+252.6	Started cue 3박자로 옮긴 초벌
+256.6	Started cue 마지막 음을 더 치는 판
+260.7	Started cue 마지막 한 박자를 쉬는 판
+263.2	Page 10 completed: 쉼을 남기고 녹음하기
+277.9	Page 11 completed: 마지막 테이크를 연우에게 보내기
+298.3	Unlocked 별빛 왈츠 in song list at page 11
+301.6	Page 12 completed: 연습장 덮기
+306.7	Restored story page 12 and all nine unlocks after a cold relaunch

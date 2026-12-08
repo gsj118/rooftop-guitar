@@ -1,0 +1,6 @@
+<resources>
+    <string name="listening_back">설정으로 돌아가기</string>
+    <string name="listening_save_photo">사진 저장</string>
+    <string name="listening_photo_saved">갤러리에 공연 사진을 저장했어요.</string>
+    <string name="listening_photo_error">공연 사진을 저장할 수 없어요.</string>
+</resources>

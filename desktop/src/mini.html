@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>옥상 기타방 · 미니</title>
+  <link rel="stylesheet" href="mini.css">
+  <script src="mini.js" defer></script>
+</head>
+<body>
+  <main aria-label="옥상 기타방 미니 모드">
+    <div class="room" title="방을 드래그해서 창 옮기기" aria-hidden="true">
+      <img id="background" src="../assets/widget/practice-room-day.png" alt="">
+      <img id="performer" src="../assets/widget/performer-default-default-rest.png" alt="">
+      <img id="fern" src="../assets/widget/decor-fern.png" alt="" hidden>
+      <img id="cat" src="../assets/widget/decor-cat.png" alt="" hidden>
+    </div>
+    <section class="player" aria-label="음악 조작">
+      <div class="track">
+        <span class="brand">옥상 기타방</span>
+        <strong id="track-title">노을 아르페지오</strong>
+      </div>
+      <div class="controls">
+        <button id="toggle" class="primary" type="button" title="재생" aria-label="재생"><i class="play" aria-hidden="true"></i></button>
+        <button id="next" type="button" title="다음 곡" aria-label="다음 곡" disabled><i class="skip" aria-hidden="true"></i></button>
+        <button id="pin" type="button" title="항상 위" aria-label="항상 위" aria-pressed="true"><i class="pin" aria-hidden="true"></i></button>
+        <button id="open" type="button" title="일반 창 열기" aria-label="일반 창 열기"><i class="expand" aria-hidden="true"></i></button>
+      </div>
+      <progress id="time" max="1" value="0" aria-label="곡 위치"></progress>
+    </section>
+    <div id="status" role="status" hidden></div>
+  </main>
+</body>
+</html>

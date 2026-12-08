@@ -1,0 +1,5 @@
+<resources>
+    <string name="story_festival_venue">학교 축제 무대</string>
+    <string name="story_festival_stage_idle">학교 축제 무대에서 기타를 든 해원. 탭해서 음표 모으기</string>
+    <string name="story_festival_stage_playing">학교 축제 무대에서 기타를 연주하는 해원. 탭해서 음표 모으기</string>
+</resources>
