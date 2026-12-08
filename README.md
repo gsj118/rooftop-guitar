@@ -1,6 +1,8 @@
 # 옥상 기타방 · Rooftop Guitar
 
-해원의 연습과 공연을 따라가며 곡을 열고, Android 홈 위젯이나 Windows 미니 창에서 그 곡을 이어 듣는 기타 감상 게임입니다. 〈기타소녀〉에서 좋아했던 캐릭터의 연주를 곁에 두는 경험을 해원의 이야기와 공연으로 만들었습니다.
+해원의 연습과 공연을 따라가며 곡을 열고, Android 홈 위젯이나 Windows·macOS 미니 창에서 그 곡을 이어 듣는 기타 감상 게임입니다.
+
+[제출 보고서 PDF](submission/rooftop-guitar-report.pdf) · [실행 확인 자료](#실행-확인-자료) · [AI 협업과 수정 기록](#ai-협업과-수정-기록)
 
 ## 맥북에서 바로 실행
 
@@ -11,8 +13,6 @@
 3. 작은 공연 창을 보려면 게임 오른쪽 위 **미니 모드**를 누릅니다.
 
 제출용 앱은 Apple 공증을 받지 않았습니다. 첫 실행이 보안 안내로 차단되고 이 제출 링크에서 받은 앱이 맞다면 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**를 누릅니다. [Apple 공식 안내](https://support.apple.com/ko-kr/102445)
-
-![Android 홈 위젯에서 보이는 해원의 연주 자세와 표정 변화](submission/evidence/android-widget-states.png)
 
 ## 제출 파일과 실행
 
@@ -27,6 +27,14 @@
 - **Windows x64.** ZIP을 풀고 `RooftopGuitar-win-x64/RooftopGuitar.exe`를 실행합니다. 일반 창 오른쪽 위 **미니 모드**를 누릅니다.
 - **첫 플레이.** 공연 화면에서 방을 누르고 **연습장**을 열면 해원의 첫 장면이 시작됩니다.
 
+## 문제와 대상 사용자
+
+공부나 작업 사이에 잔잔한 음악 게임을 즐기는 사람을 대상으로 만들었습니다. 긴 플레이를 시작하기 어려운 순간에도 해금한 곡과 꾸민 방을 다시 즐기고 싶었습니다. Android 홈 위젯에서 그렇게 모은 곡과 해원의 방을 바로 보고 들을 수 있고, 다음 이야기가 궁금할 때는 방을 눌러 앱으로 돌아갑니다. PC에서는 미니 창으로 이어 들을 수 있습니다.
+
+〈기타소녀〉에서 캐릭터의 연주를 곁에 뒀던 경험과 〈Mini Cozy Room〉의 작은 방에서 출발했습니다. 음악 조작 위젯 B-Sider와 작은 방·환경음 위젯 Ambi를 비교했으며, 이 프로젝트에서는 **해금한 곡·연주하는 인물·직접 꾸민 방**을 한 화면에 담았습니다. [설계 근거와 비교 사례](submission/rooftop-guitar-report.pdf)
+
+![Android 홈 위젯에서 보이는 해원의 연주 자세와 표정 변화](submission/evidence/android-widget-states.png)
+
 ## 구현 범위
 
 - **공연과 성장.** 기타 연습과 장비를 강화하고 팬을 영입해 음표를 모읍니다. 해원의 방과 옥상 온실을 오가며 의상, 기타, 공간을 꾸밀 수 있습니다.
@@ -35,6 +43,18 @@
 - **Windows 미니 창.** 투명한 작은 방을 끌어 옮기거나 항상 위에 둘 수 있습니다. 일반 창과 미니 창은 재생 위치 및 꾸미기를 공유합니다. 미니 창의 방과 조작 바 바깥에는 클릭이 통과합니다.
 - **macOS 미니 창.** 같은 방과 재생 조작을 투명 창에서 사용할 수 있습니다. 마우스 입력 영역은 창의 사각형 범위입니다.
 
+Android 앱과 위젯은 Kotlin으로 구현했고, 음악 재생에는 Media3를 사용했습니다. Windows·macOS의 일반 창과 미니 창은 Electron으로 만들었습니다. [Android 소스](android/) · [데스크톱 소스](desktop/)
+
+## AI 협업과 수정 기록
+
+프로젝트 파일을 기준으로 시안 검토부터 코드 수정, 빌드, 테스트까지 이어가기 위해 Codex를 사용했습니다. 서사·음원·위젯·구현은 채팅별로 나눠 각 결과를 따로 검토했습니다. 메인 채팅에서 작업 순서와 채택 기준을 정하고, 승인한 시안을 구현 담당에 넘겼습니다.
+
+| 작업 | 직접 검토하고 결정한 내용 | 적용 및 확인 |
+| --- | --- | --- |
+| 서사 | 서사 담당에 초안을 스스로 질문하며 검토해 달라고 요청했습니다. 축제 장면을 설명할 때는 두 반주를 들어 본 뒤 정해진 이야기로 이어진다는 점을 바로잡았습니다. | 연습장의 진행 방식과 기능 설명에 반영했습니다. [보고서 2~3쪽](submission/rooftop-guitar-report.pdf) |
+| 수록곡 | 〈별빛 왈츠〉부터 직전판과 개편판을 같은 음량으로 들을 수 있게 요청했습니다. 학교 합주·축제·녹음실에서 기타의 질감과 잔향을 구분했습니다. | 개편 뒤 앱에 담긴 FLAC 22개를 대조했습니다. [보고서 3쪽](submission/rooftop-guitar-report.pdf) |
+| 엔딩 연주 | “카메라 줌은 여전히 사진 확대하는 느낌이야”라고 피드백하고 기타와 카메라를 고정하도록 요청했습니다. 이어 왼손이 실제 음에 맞는 줄과 프렛을 짚고, 오른손이 그 줄을 제때 튕기도록 기준을 추가했습니다. | 승인한 양손 컷을 엔딩에 연결하고 마지막 여덟 음을 대조했습니다. [양손 연주 검증 영상](submission/evidence/ending-fingering.mp4) |
+
 ## 실행 확인 자료
 
 | 확인 대상 | 확인 범위 | 자료 |
@@ -42,6 +62,7 @@
 | Android | 갤럭시 홈 위젯에서 연주와 표정 변주 확인. Android 15 에뮬레이터에서 새 게임으로 12장면과 10곡 해금, 저장 복원 확인. 전체 진행 검수의 일부 구간은 배속을 사용했습니다. | [3×3 위젯](submission/evidence/android-widget-states.png) · [팬 화면](submission/evidence/android-fans.png) · [진행 로그](submission/evidence/android-playthrough.tsv) |
 | 〈별빛 왈츠〉 엔딩 | 마지막 4.75초에 왼손이 줄과 프렛을 짚고 오른손이 줄을 튕기는 모습을 클로즈업으로 보여 줍니다. 120fps 검증 영상에서 8개 음을 대조한 결과, 오른손이 줄을 놓는 프레임과 음이 시작되는 시점의 차이는 최대 약 5.6ms였습니다. | [양손 연주 검증 영상](submission/evidence/ending-fingering.mp4) · [앱 엔딩 화면](submission/evidence/android-ending.png) · [타이밍표](submission/evidence/ending-timing.csv) |
 | Windows | 일반·미니 창을 전환한 뒤 음악과 재생 위치가 유지되는지 확인. 투명 영역의 클릭 통과, 창 이동과 위치 복원, 일반 창의 본편 진행을 확인했습니다. | [제출 보고서](submission/rooftop-guitar-report.pdf) |
+| macOS | GitHub Actions의 Apple 칩·Intel 환경에서 배포 앱 실행, FLAC 재생, 미니 창 전환, 일시정지, 일반 창 복귀를 확인했습니다. | [두 환경의 자동 테스트 결과](https://github.com/gsj118/rooftop-guitar/actions/runs/48083693526) · [테스트 코드](desktop/tests/mac-smoke.mjs) |
 
 Windows판의 편지함, 공연 목표와 기념품, 갤러리, 저장 내보내기, 절전 화면은 이후 작업으로 남아 있습니다. 엔딩의 타이밍 수치는 검증용 영상 파일에서 측정한 값입니다.
 
@@ -72,4 +93,3 @@ cd desktop
 - 캐릭터를 곁에 둔 기타 감상은 〈기타소녀〉를, 화면 한편의 작은 방은 〈Mini Cozy Room〉을 참고했습니다. [〈기타소녀〉 서비스 종료 보도](https://dengekionline.com/article/202511/58807) · [〈Mini Cozy Room〉 공식 소개](https://store.steampowered.com/app/3550820/____LoFi/)
 - 음원 제작에는 CC0 기타 녹음 샘플을 사용했습니다. [Meta Steel Guitar](https://github.com/facebookincubator/Meta-open-sound/releases/tag/meta-steel-guitar-v1.0.0) · [Meta Nylon Guitar](https://github.com/facebookincubator/Meta-open-sound/releases/tag/meta-nylon-guitar-v1.0.0)
 - 〈별빛 왈츠〉 엔딩에 들어가는 양손 클로즈업의 왼손 운지와 오른손 탄현을 설계할 때 실제 기타 연주 영상을 참고했습니다. [뚱치땅치 〈황혼〉 도입 연주](https://www.youtube.com/watch?v=34NPux5oYwQ&t=37s) · [〈True〉 연주](https://www.youtube.com/watch?v=8yMMGyKse4Y&t=5s)
-- AI는 기획 정리, 구현, 아트와 영상 시안, 음원 후보 검토, 테스트 자동화에 활용했습니다. 어떤 후보를 채택했고 어떻게 검증했는지는 [제출 보고서의 협업 기록](submission/rooftop-guitar-report.pdf)에 담았습니다.
