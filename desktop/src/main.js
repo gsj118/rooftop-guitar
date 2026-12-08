@@ -6,8 +6,12 @@ const progression = require('./progression');
 const { Playback } = require('./playback');
 const { miniShape, miniSize: MINI } = require('./mini-shape');
 
-// DirectComposition can obscure the desktop behind the mini window on Windows.
-if (process.platform === 'win32') app.commandLine.appendSwitch('disable-direct-composition');
+const isMac = process.platform === 'darwin';
+if (process.platform === 'win32') {
+  // DirectComposition can obscure the desktop behind the mini window on Windows.
+  app.commandLine.appendSwitch('disable-direct-composition');
+  app.setAppUserModelId('studio.rooftop.guitar.desktop');
+}
 
 const TITLE = '옥상 기타방';
 const GAME_ACTIONS = new Set([
@@ -15,7 +19,6 @@ const GAME_ACTIONS = new Set([
 ]);
 const profile = process.env.ROOFTOP_GUITAR_PROFILE;
 app.setPath('userData', profile && path.isAbsolute(profile) ? profile : path.join(app.getPath('appData'), 'RooftopGuitarDesktop'));
-app.setAppUserModelId('studio.rooftop.guitar.desktop');
 app.setName(TITLE);
 
 const savePath = path.join(app.getPath('userData'), 'studio.json');
@@ -87,7 +90,8 @@ function publish(saveNow = false) {
 
 function refreshMiniShape(state) {
   const window = windows.mini;
-  if (!window) return;
+  // macOS keeps the transparent mini window interactive within its rectangular bounds.
+  if (!window || isMac) return;
   const { appearance } = state.progress;
   const status = Boolean(state.playback.error || state.saveError);
   const key = JSON.stringify([appearance, state.playback.trackId === 'stars', status]);
@@ -228,7 +232,9 @@ function wireHandlers() {
 
 async function launch() {
   fs.mkdirSync(app.getPath('userData'), { recursive: true });
-  Menu.setApplicationMenu(null);
+  Menu.setApplicationMenu(isMac ? Menu.buildFromTemplate([
+    { role: 'appMenu' }, { role: 'windowMenu' },
+  ]) : null);
   const saved = readSave();
   mode = process.argv.includes('--mini') || saved.window?.mode === 'mini' ? 'mini' : 'normal';
   alwaysOnTop = saved.window?.alwaysOnTop !== false;
@@ -262,6 +268,9 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on('second-instance', (_event, args) => {
     if (playback) void showWindow(args.includes('--mini') ? 'mini' : mode);
+  });
+  app.on('activate', () => {
+    if (isMac && playback) void showWindow(mode);
   });
   app.on('before-quit', () => {
     quitting = true;
