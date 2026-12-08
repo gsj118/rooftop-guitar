@@ -9,7 +9,8 @@
 | 파일 | 안내 |
 | --- | --- |
 | [제출 보고서 PDF](submission/rooftop-guitar-report.pdf) · [HTML](submission/rooftop-guitar-report.html) | 문제와 선정 배경, 구현 결과, AI 협업 기록, 출처를 정리했습니다. |
-| [Android APK, Windows ZIP, macOS ZIP](https://github.com/gsj118/rooftop-guitar/releases/tag/v1.0-submission) | `v1.0-submission`에서 기기에 맞는 파일을 내려받습니다. |
+| [최신 Android APK](https://github.com/gsj118/rooftop-guitar/releases/download/v1.0-submission/RooftopGuitar-Android-Haewon.apk) | 홈 위젯에 쓰인 해원 도트 얼굴을 앱 아이콘으로 적용한 빌드입니다. |
+| [Windows ZIP과 macOS ZIP](https://github.com/gsj118/rooftop-guitar/releases/tag/v1.0-submission) | `v1.0-submission`에서 기기에 맞는 파일을 내려받습니다. |
 | [Android 소스](android/) · [데스크톱 소스](desktop/) | 빌드에 필요한 코드와 앱에 포함되는 에셋입니다. |
 
 - **Android 12 이상.** APK를 설치해 실행합니다. 홈 화면을 길게 눌러 위젯 목록에서 **옥상 기타방**을 추가합니다.
