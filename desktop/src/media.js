@@ -6,6 +6,7 @@ function report(entry, event, error) {
   window.media.update({
     token, event, error,
     position: audio.currentTime,
+    sampledAt: performance.timeOrigin + performance.now(),
     duration: Number.isFinite(audio.duration) ? audio.duration : 0,
     playing: !audio.paused && !audio.ended && audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA,
   });

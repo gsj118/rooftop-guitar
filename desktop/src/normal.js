@@ -352,15 +352,29 @@ function syncVideo(video, playback) {
   if (!video) return;
   if (!playback.cuePlaying) {
     video.pause();
+    video.playbackRate = 1;
     return;
   }
   if (!video.src) {
-    video.src = video.dataset.path;
     video.addEventListener('error', () => { video.hidden = true; }, { once: true });
+    video.addEventListener('loadedmetadata', () => {
+      if (video.isConnected) syncVideo(video, state.playback);
+    }, { once: true });
+    video.src = video.dataset.path;
   }
-  if (video.readyState < HTMLMediaElement.HAVE_METADATA) return;
-  if (Math.abs(video.currentTime - playback.cuePosition) > 0.45) {
-    video.currentTime = playback.cuePosition;
+  if (video.readyState < HTMLMediaElement.HAVE_METADATA || video.seeking) return;
+
+  // Extrapolate the FLAC clock between the audio renderer's timeupdate events.
+  const now = performance.timeOrigin + performance.now();
+  const elapsed = Math.min(0.5, Math.max(0, (now - playback.cueSampledAt) / 1000));
+  const target = Math.min(video.duration, playback.cuePosition + elapsed);
+  const drift = target - video.currentTime;
+  if (video.paused || Math.abs(drift) > 0.12) {
+    video.playbackRate = 1;
+    video.currentTime = target;
+  } else {
+    // Correct smaller differences gradually to avoid interrupting the shot.
+    video.playbackRate = 1 + Math.max(-0.08, Math.min(0.08, drift / 0.75));
   }
   if (video.paused) video.play().catch(() => {});
 }

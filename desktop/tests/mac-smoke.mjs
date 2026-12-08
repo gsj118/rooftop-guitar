@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,14 +8,19 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const bundle = process.argv[2];
-assert(bundle, 'Pass the macOS .app bundle path.');
+assert(bundle, 'Pass the macOS .app bundle or Windows portable app directory.');
 const profile = await mkdtemp(join(tmpdir(), 'rooftop-guitar-mac-test-'));
+await writeFile(join(profile, 'studio.json'), JSON.stringify({
+  version: 1,
+  progress: { storyStep: 10, gearLevel: 2 },
+}));
 const portProbe = createServer().listen(0, '127.0.0.1');
 await once(portProbe, 'listening');
 const { port } = portProbe.address();
 await new Promise((resolve) => portProbe.close(resolve));
 
-const app = spawn(join(bundle, 'Contents/MacOS/Electron'), [
+const executable = process.platform === 'win32' ? 'RooftopGuitar.exe' : 'Contents/MacOS/Electron';
+const app = spawn(join(bundle, executable), [
   '--remote-debugging-address=127.0.0.1',
   `--remote-debugging-port=${port}`,
   '--enable-logging=stderr',
@@ -118,7 +123,34 @@ try {
     const state = await read('normal');
     return state?.window?.mode === 'normal' && !state.playback.playing;
   }, 'return to the normal window');
-  console.log('Verified packaged macOS app: normal launch, FLAC playback, transition to mini, pause, and return.');
+  assert(await click('normal', '[data-view="story"]'), 'The story tab must be available.');
+  const cueSelector = '[data-command="playCue"][data-index="10"]';
+  await waitFor(() => click('normal', cueSelector), 'the final take button');
+  const ending = await waitFor(() => evaluate('normal', `(() => {
+    const video = document.querySelector('.cue-video');
+    return video?.videoWidth > 0 && video.currentTime > 0.2 &&
+      document.querySelector('[data-command="advanceStory"][data-index="10"]')?.disabled &&
+      { duration: video.duration };
+  })()`), 'playback of the final take with sending still disabled');
+  assert(Math.abs(ending.duration - 120) < 0.05, 'The bundled ending must last 120 seconds.');
+
+  for (const position of [45, 114, 116]) {
+    // Seek the test player's audio clock to exercise the actual synchronized video renderer.
+    await evaluate('media', `current.audio.currentTime = ${position}`);
+    await waitFor(() => evaluate('normal', `(() => {
+      const video = document.querySelector('.cue-video');
+      return video?.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+        !video.seeking && Math.abs(video.currentTime - ${position}) < 0.75;
+    })()`), `a decoded ending frame near ${position} seconds`);
+  }
+  await waitFor(async () => {
+    const state = await read('normal');
+    return !state?.playback.cueId && state?.progress.story.pages[10].canAdvance;
+  }, 'natural ending completion and the enabled send button');
+  assert(await click('normal', '[data-command="advanceStory"][data-index="10"]'));
+  await waitFor(async () => (await read('normal'))?.progress.story.pages[10].complete, 'advancing to the epilogue');
+
+  console.log('Verified packaged app: music playback, mini mode, the 120-second ending video, and advancing after the ending.');
 } finally {
   app.kill();
 }

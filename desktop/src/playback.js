@@ -17,6 +17,7 @@ class Playback {
     this.volume = clamp(saved?.volume, 0, 1, 1);
     this.cue = null;
     this.cuePosition = 0;
+    this.cueSampledAt = 0;
     this.cueDuration = 0;
     this.token = 0;
     this.error = '';
@@ -35,6 +36,7 @@ class Playback {
       cueId: this.cue?.id ?? null, cueTitle: this.cue?.title ?? null,
       cuePlaying: Boolean(this.cue && this.playing), cuePending: Boolean(this.cue && this.wantsPlayback && !this.playing),
       cuePosition: this.cuePosition, cueDuration: Math.min(this.cueDuration, this.cue?.endSeconds ?? Infinity),
+      cueSampledAt: this.cueSampledAt,
       error: this.error,
     };
   }
@@ -53,6 +55,7 @@ class Playback {
     if (!this.cue) return false;
     this.cue = null;
     this.cuePosition = this.cueDuration = 0;
+    this.cueSampledAt = 0;
     this.wantsPlayback = this.resumeAfterCue;
     return true;
   }
@@ -137,6 +140,7 @@ class Playback {
         if (!this.cue) this.resumeAfterCue = this.wantsPlayback;
         this.cue = { ...cue, pageIndex: pages.indexOf(page) };
         this.cuePosition = this.cueDuration = 0;
+        this.cueSampledAt = 0;
         this.wantsPlayback = true;
         this.load();
         break;
@@ -167,6 +171,7 @@ class Playback {
     }
     if (this.cue) {
       this.cuePosition = data.position;
+      this.cueSampledAt = data.sampledAt;
       this.cueDuration = data.duration;
       const cutoff = this.cue.endSeconds;
       if (data.event === 'ended' || (cutoff && data.position >= cutoff)) {
