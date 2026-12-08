@@ -1,0 +1,56 @@
+name: Build macOS application
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'desktop/build-macos.py'
+      - 'desktop/tests/mac-smoke.mjs'
+      - 'desktop/src/**'
+      - '.github/workflows/macos.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x64
+            runner: macos-15-intel
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and sign the app bundle
+        shell: bash
+        run: |
+          bundle=RooftopGuitar.app
+          archive=RooftopGuitar-mac-$ARCH.zip
+          python3 desktop/build-macos.py --arch "$ARCH" --runtime-dir "$RUNNER_TEMP/electron" --output-dir "$RUNNER_TEMP/unsigned"
+          mkdir -p "$RUNNER_TEMP/stage" "$RUNNER_TEMP/recheck" "$RUNNER_TEMP/release"
+          ditto -x -k "$RUNNER_TEMP/unsigned/$archive" "$RUNNER_TEMP/stage"
+          codesign --force --deep --sign - "$RUNNER_TEMP/stage/$bundle"
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/stage/$bundle"
+          ditto -c -k --keepParent "$RUNNER_TEMP/stage/$bundle" "$RUNNER_TEMP/release/$archive"
+          ditto -x -k "$RUNNER_TEMP/release/$archive" "$RUNNER_TEMP/recheck"
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/recheck/$bundle"
+          file "$RUNNER_TEMP/recheck/$bundle/Contents/MacOS/Electron"
+      - name: Test playback and mini mode
+        run: node desktop/tests/mac-smoke.mjs "$RUNNER_TEMP/recheck/RooftopGuitar.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RooftopGuitar-mac-${{ matrix.arch }}
+          path: ${{ runner.temp }}/release/RooftopGuitar-mac-${{ matrix.arch }}.zip
+          compression-level: 0
+          if-no-files-found: error
