@@ -2,6 +2,16 @@
 
 해원의 연습과 공연을 따라가며 곡을 열고, Android 홈 위젯이나 Windows 미니 창에서 그 곡을 이어 듣는 기타 감상 게임입니다. 〈기타소녀〉에서 좋아했던 캐릭터의 연주를 곁에 두는 경험을 해원의 이야기와 공연으로 만들었습니다.
 
+## 맥북에서 바로 실행
+
+1. 맥북 화면 왼쪽 위 ** → 이 Mac에 관하여**를 열고 **칩** 또는 **프로세서**에 표시된 이름을 확인합니다.
+   - **Apple M 시리즈**(M1, M2, M3 등)라면 [Apple 칩용 ZIP 다운로드](https://github.com/gsj118/rooftop-guitar/releases/download/v1.0-submission/RooftopGuitar-mac-arm64.zip)
+   - **Intel**이라면 [Intel용 ZIP 다운로드](https://github.com/gsj118/rooftop-guitar/releases/download/v1.0-submission/RooftopGuitar-mac-x64.zip)
+2. 받은 ZIP을 더블클릭해 압축을 풀고 **`RooftopGuitar.app`**을 더블클릭합니다. Finder에서는 **RooftopGuitar**로 보일 수 있습니다. macOS 13 이상이 필요합니다.
+3. 작은 공연 창을 보려면 게임 오른쪽 위 **미니 모드**를 누릅니다.
+
+제출용 앱은 Apple 공증을 받지 않았습니다. 첫 실행이 보안 안내로 차단되고 이 제출 링크에서 받은 앱이 맞다면 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**를 누릅니다. [Apple 공식 안내](https://support.apple.com/ko-kr/102445)
+
 ![Android 홈 위젯에서 보이는 해원의 연주 자세와 표정 변화](submission/evidence/android-widget-states.png)
 
 ## 제출 파일과 실행
@@ -10,15 +20,12 @@
 | --- | --- |
 | [제출 보고서 PDF](submission/rooftop-guitar-report.pdf) · [HTML](submission/rooftop-guitar-report.html) | 문제와 선정 배경, 구현 결과, AI 협업 기록, 출처를 정리했습니다. |
 | [최신 Android APK](https://github.com/gsj118/rooftop-guitar/releases/download/v1.0-submission/RooftopGuitar-Android-Haewon.apk) | 홈 위젯에 쓰인 해원 도트 얼굴을 앱 아이콘으로 적용한 빌드입니다. |
-| [Windows ZIP과 macOS ZIP](https://github.com/gsj118/rooftop-guitar/releases/tag/v1.0-submission) | `v1.0-submission`에서 기기에 맞는 파일을 내려받습니다. |
+| [Windows ZIP](https://github.com/gsj118/rooftop-guitar/releases/download/v1.0-submission/RooftopGuitar-win-x64.zip) | Windows x64 실행 파일이 들어 있습니다. |
 | [Android 소스](android/) · [데스크톱 소스](desktop/) | 빌드에 필요한 코드와 앱에 포함되는 에셋입니다. |
 
 - **Android 12 이상.** APK를 설치해 실행합니다. 홈 화면을 길게 눌러 위젯 목록에서 **옥상 기타방**을 추가합니다.
 - **Windows x64.** ZIP을 풀고 `RooftopGuitar-win-x64/RooftopGuitar.exe`를 실행합니다. 일반 창 오른쪽 위 **미니 모드**를 누릅니다.
-- **macOS 13 이상.** Apple 메뉴의 **이 Mac에 관하여**에서 칩을 확인합니다. Apple M 시리즈는 `RooftopGuitar-mac-arm64.zip`, Intel은 `RooftopGuitar-mac-x64.zip`을 내려받아 압축을 풀고 `RooftopGuitar.app`을 엽니다.
 - **첫 플레이.** 공연 화면에서 방을 누르고 **연습장**을 열면 해원의 첫 장면이 시작됩니다.
-
-macOS 제출본에는 Apple 개발자 ID 서명과 공증이 없습니다. 신뢰하는 제출 링크에서 파일을 받았는데 확인되지 않은 개발자 안내가 뜨면, 한 번 열기를 시도한 뒤 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**에서 해당 앱의 실행을 승인할 수 있습니다. [Apple의 앱 열기 안내](https://support.apple.com/ko-kr/102445)
 
 ## 구현 범위
 
@@ -58,7 +65,7 @@ cd desktop
 
 포터블 ZIP은 `desktop/dist/RooftopGuitar-win-x64.zip`에 생성됩니다.
 
-**macOS**  [macOS 빌드 워크플로](.github/workflows/macos.yml)에서 Apple Silicon·Intel 앱 번들을 각각 만들고, macOS에서 실행과 재생, 미니 모드 전환을 확인합니다.
+**macOS 개발용**  [자동 빌드와 실행 테스트 설정](.github/workflows/macos.yml)
 
 ## 참고 자료와 제작 도구
 
