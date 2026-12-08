@@ -60,7 +60,7 @@ Android 앱과 위젯은 Kotlin으로 구현했고, 음악 재생에는 Media3�
 | 확인 대상 | 확인 범위 | 자료 |
 | --- | --- | --- |
 | Android | 갤럭시 홈 위젯에서 연주와 표정 변주 확인. Android 15 에뮬레이터에서 새 게임으로 12장면과 10곡 해금, 저장 복원 확인. 전체 진행 검수의 일부 구간은 배속을 사용했습니다. | [3×3 위젯](submission/evidence/android-widget-states.png) · [팬 화면](submission/evidence/android-fans.png) · [진행 로그](submission/evidence/android-playthrough.tsv) |
-| 〈별빛 왈츠〉 전신 연주 | 엔딩 작업본에서 1:52.500의 마디 첫 박에 고정 전신 컷으로 전환해 해원의 프렛 이동과 탄현을 보여 줍니다. 1:55.250부터 승인된 양손 클로즈업이 이어집니다. | [전신에서 양손으로 이어지는 시연 영상](submission/evidence/ending-full-body.mp4) |
+| 〈별빛 왈츠〉 전신 연주 | 2분짜리 엔딩 작업본에서 해원의 손과 팔이 원 테이크의 탄현을 따라 움직입니다. 1:52.500에 고정 전신 컷으로, 1:55.250에 승인된 양손 클로즈업으로 전환합니다. | [전신에서 양손으로 이어지는 시연 영상](submission/evidence/ending-full-body.mp4) |
 | 〈별빛 왈츠〉 엔딩 | 마지막 4.75초에 왼손이 줄과 프렛을 짚고 오른손이 줄을 튕기는 모습을 클로즈업으로 보여 줍니다. 120fps 검증 영상에서 8개 음을 대조한 결과, 오른손이 줄을 놓는 프레임과 음이 시작되는 시점의 차이는 최대 약 5.6ms였습니다. | [양손 연주 검증 영상](submission/evidence/ending-fingering.mp4) · [앱 엔딩 화면](submission/evidence/android-ending.png) · [타이밍표](submission/evidence/ending-timing.csv) |
 | Windows | 일반·미니 창을 전환한 뒤 음악과 재생 위치가 유지되는지 확인. 투명 영역의 클릭 통과, 창 이동과 위치 복원, 일반 창의 본편 진행을 확인했습니다. | [제출 보고서](submission/rooftop-guitar-report.pdf) |
 | macOS | GitHub Actions의 Apple 칩·Intel 환경에서 배포 앱 실행, FLAC 재생, 미니 창 전환, 일시정지, 일반 창 복귀를 확인했습니다. | [두 환경의 자동 테스트 결과](https://github.com/gsj118/rooftop-guitar/actions/runs/48083693526) · [테스트 코드](desktop/tests/mac-smoke.mjs) |
