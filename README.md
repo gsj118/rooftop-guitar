@@ -9,12 +9,15 @@
 | 파일 | 안내 |
 | --- | --- |
 | [제출 보고서 PDF](submission/rooftop-guitar-report.pdf) · [HTML](submission/rooftop-guitar-report.html) | 문제와 선정 배경, 구현 결과, AI 협업 기록, 출처를 정리했습니다. |
-| [Android APK와 Windows ZIP](https://github.com/gsj118/rooftop-guitar/releases/tag/v1.0-submission) | `v1.0-submission`에서 내려받을 수 있습니다. |
-| [Android 소스](android/) · [Windows 소스](desktop/) | 빌드에 필요한 코드와 앱에 포함되는 에셋입니다. |
+| [Android APK, Windows ZIP, macOS ZIP](https://github.com/gsj118/rooftop-guitar/releases/tag/v1.0-submission) | `v1.0-submission`에서 기기에 맞는 파일을 내려받습니다. |
+| [Android 소스](android/) · [데스크톱 소스](desktop/) | 빌드에 필요한 코드와 앱에 포함되는 에셋입니다. |
 
 - **Android 12 이상.** APK를 설치해 실행합니다. 홈 화면을 길게 눌러 위젯 목록에서 **옥상 기타방**을 추가합니다.
 - **Windows x64.** ZIP을 풀고 `RooftopGuitar-win-x64/RooftopGuitar.exe`를 실행합니다. 일반 창 오른쪽 위 **미니 모드**를 누릅니다.
+- **macOS 13 이상.** Apple 메뉴의 **이 Mac에 관하여**에서 칩을 확인합니다. Apple M 시리즈는 `RooftopGuitar-mac-arm64.zip`, Intel은 `RooftopGuitar-mac-x64.zip`을 내려받아 압축을 풀고 `RooftopGuitar.app`을 엽니다.
 - **첫 플레이.** 공연 화면에서 방을 누르고 **연습장**을 열면 해원의 첫 장면이 시작됩니다.
+
+macOS 제출본에는 Apple 개발자 ID 서명과 공증이 없습니다. 신뢰하는 제출 링크에서 파일을 받았는데 확인되지 않은 개발자 안내가 뜨면, 한 번 열기를 시도한 뒤 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**에서 해당 앱의 실행을 승인할 수 있습니다. [Apple의 앱 열기 안내](https://support.apple.com/ko-kr/102445)
 
 ## 구현 범위
 
@@ -22,6 +25,7 @@
 - **이야기와 음악.** 본편 12장면, 수록곡 10곡, 장면 큐 12개를 담았습니다. 합주의 두 반주를 들어 보고 해원의 연습과 공연을 따라가면 이야기에 맞춰 곡이 열립니다.
 - **홈 위젯.** 3×3 위젯에서 해원의 연주를 보고 재생·일시정지와 다음 곡을 조작합니다. 앱의 선곡과 꾸미기가 반영됩니다.
 - **Windows 미니 창.** 투명한 작은 방을 끌어 옮기거나 항상 위에 둘 수 있습니다. 일반 창과 미니 창은 재생 위치 및 꾸미기를 공유합니다. 미니 창의 방과 조작 바 바깥에는 클릭이 통과합니다.
+- **macOS 미니 창.** 같은 방과 재생 조작을 투명 창에서 사용할 수 있습니다. 마우스 입력 영역은 창의 사각형 범위입니다.
 
 ## 실행 확인 자료
 
@@ -52,6 +56,8 @@ cd desktop
 ```
 
 포터블 ZIP은 `desktop/dist/RooftopGuitar-win-x64.zip`에 생성됩니다.
+
+**macOS**  [macOS 빌드 워크플로](.github/workflows/macos.yml)에서 Apple Silicon·Intel 앱 번들을 각각 만들고, macOS에서 실행과 재생, 미니 모드 전환을 확인합니다.
 
 ## 참고 자료와 제작 도구
 

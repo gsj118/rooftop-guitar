@@ -125,14 +125,14 @@ function localWindow(options, preload) {
 
 function createWindow(kind) {
   const mini = kind === 'mini';
-  const icon = path.join(__dirname, '../assets/widget/app-icon.ico');
+  const icon = isMac ? {} : { icon: path.join(__dirname, '../assets/widget/app-icon.ico') };
   const window = localWindow(mini ? {
     ...miniBounds(), useContentSize: true, frame: false, transparent: true, backgroundColor: '#00000000', resizable: false,
     maximizable: false, fullscreenable: false, hasShadow: false, thickFrame: false, roundedCorners: false,
-    title: `${TITLE} · 미니`, icon,
+    title: `${TITLE} · 미니`, ...icon,
   } : {
     width: 1140, height: 800, minWidth: 720, minHeight: 580,
-    backgroundColor: '#201c23', icon,
+    backgroundColor: '#201c23', ...icon,
   }, 'preload.js');
   if (mini) {
     window.on('moved', () => {

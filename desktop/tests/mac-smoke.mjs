@@ -101,7 +101,7 @@ try {
     const state = await read('normal');
     return state?.playback?.playing && state.playback.position > .2 && state;
   }, 'music playback in the normal window');
-  assert(await click('normal', '#mode-button'), 'The mini mode control must be available.');
+  assert(await click('normal', '[data-command="showMini"]'), 'The mini mode control must be available.');
   const mini = await waitFor(async () => {
     const state = await read('mini');
     return state?.window?.mode === 'mini' && state.playback.position > started.playback.position && state;
