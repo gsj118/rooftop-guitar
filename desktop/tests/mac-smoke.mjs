@@ -118,7 +118,12 @@ try {
     const state = await read('mini');
     return state && !state.playback.playing && !state.playback.pending;
   }, 'pause from the mini window');
-  assert(await click('mini', '#open'), 'The restore control must be available.');
+  const restoring = await click('mini', '#open').catch((error) => {
+    // Restoring the normal window can destroy the mini window before it replies.
+    if (error.message === 'DevTools connection closed for mini.') return true;
+    throw error;
+  });
+  assert(restoring, 'The restore control must be available.');
   await waitFor(async () => {
     const state = await read('normal');
     return state?.window?.mode === 'normal' && !state.playback.playing;
